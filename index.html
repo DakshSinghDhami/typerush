@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeRush — Typing Speed Test</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="header-content">
+        <h1><span class="logo-icon">⌨</span> TypeRush</h1>
+        <p class="tagline">test your typing speed</p>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="main">
+      <!-- Mode Selector -->
+      <section id="mode-selector">
+        <div class="mode-group">
+          <span class="mode-label">words</span>
+          <button class="mode-btn active" data-mode="words" data-count="10">10</button>
+          <button class="mode-btn" data-mode="words" data-count="25">25</button>
+          <button class="mode-btn" data-mode="words" data-count="50">50</button>
+        </div>
+        <div class="mode-group">
+          <button class="mode-btn" data-mode="quotes">quotes</button>
+        </div>
+        <div class="mode-group">
+          <span class="mode-label">timed</span>
+          <button class="mode-btn" data-mode="timed" data-time="15">15s</button>
+          <button class="mode-btn" data-mode="timed" data-time="30">30s</button>
+          <button class="mode-btn" data-mode="timed" data-time="60">60s</button>
+        </div>
+      </section>
+
+      <!-- Stats Bar -->
+      <section id="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value" id="wpm-display">0</span>
+          <span class="stat-label">wpm</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="accuracy-display">100</span>
+          <span class="stat-label">% acc</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="timer-display">0.0</span>
+          <span class="stat-label">sec</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="char-display">0/0</span>
+          <span class="stat-label">chars</span>
+        </div>
+      </section>
+
+      <!-- Text Display -->
+      <section id="test-area">
+        <div id="text-display">
+          <div id="words-container">
+            <!-- Characters rendered here -->
+          </div>
+          <div id="cursor"></div>
+        </div>
+        <textarea id="hidden-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          rows="1"
+        ></textarea>
+        <div id="focus-hint">Click here or press any key to focus</div>
+      </section>
+
+      <!-- Result Screen -->
+      <section id="result-screen" class="hidden">
+        <div class="result-card">
+          <h2 class="result-heading">🎯 Test Complete</h2>
+          <div class="result-grid">
+            <div class="result-item primary">
+              <span class="result-value" id="result-wpm">0</span>
+              <span class="result-sub">wpm</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="result-accuracy">0</span>
+              <span class="result-sub">% accuracy</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="result-raw">0</span>
+              <span class="result-sub">raw wpm</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="result-consistency">0</span>
+              <span class="result-sub">% consistency</span>
+            </div>
+          </div>
+          <div class="result-detail">
+            <span id="result-time">0.0s</span>
+            <span class="sep">·</span>
+            <span id="result-chars">0/0 correct</span>
+            <span class="sep">·</span>
+            <span id="result-mode">words 10</span>
+          </div>
+          <button id="btn-restart" class="restart-btn">↻ Restart Test</button>
+        </div>
+      </section>
+
+      <!-- History Section -->
+      <section id="history-section">
+        <div class="history-header">
+          <h3>History</h3>
+          <button id="btn-clear-history" class="clear-btn">Clear</button>
+        </div>
+        <div class="history-chart-container">
+          <canvas id="history-chart"></canvas>
+          <div id="history-empty" class="history-empty">No tests yet. Complete a test to see your history.</div>
+        </div>
+        <div id="history-list"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="footer-content">
+        <span class="shortcut"><kbd>Tab</kbd> restart</span>
+        <span class="shortcut"><kbd>Esc</kbd> clear</span>
+        <span class="sound-toggle" id="sound-toggle">
+          <span class="sound-indicator" id="sound-indicator">♪</span> Sound
+        </span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
